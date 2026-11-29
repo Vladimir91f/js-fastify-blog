@@ -62,6 +62,25 @@ export default {
           submit: "Create",
         },
       },
+      comments: {
+        index: {
+          header: "Comments",
+          empty: "No comments yet",
+        },
+        form: {
+          submit: "Add comment",
+          content: {
+            label: "Comment",
+            placeholder: "Write a comment",
+          },
+        },
+      },
+      comment: {
+        create: {
+          success: "Comment was added",
+          error: "Failed to add comment",
+        },
+      },
 
       welcome: {
         index: {

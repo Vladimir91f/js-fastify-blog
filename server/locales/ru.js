@@ -65,6 +65,25 @@ export default {
           submit: "Создать",
         },
       },
+      comments: {
+        index: {
+          header: "Комментарии",
+          empty: "Комментариев пока нет",
+        },
+        form: {
+          submit: "Добавить комментарий",
+          content: {
+            label: "Комментарий",
+            placeholder: "Напишите комментарий",
+          },
+        },
+      },
+      comment: {
+        create: {
+          success: "Комментарий добавлен",
+          error: "Не удалось добавить комментарий",
+        },
+      },
       welcome: {
         index: {
           hello: "Привет от Хекслета!",

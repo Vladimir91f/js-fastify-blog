@@ -1,2 +1,31 @@
 <% layout("../layouts/application", { header: it.article.title }) %>
 <%~ include("../mixins/article", { content: it.article.content }) %>
+
+<section class="mt-10">
+  <h2 class="mb-4 text-2xl font-bold"><%= it.t('views.comments.index.header') %></h2>
+
+  <% if (it.articleComments.length === 0) { %>
+  <p class="text-gray-600"><%= it.t('views.comments.index.empty') %></p>
+  <% } else { %>
+  <ul class="space-y-4">
+    <% it.articleComments.forEach((comment) => { %>
+    <li class="rounded border border-gray-200 p-4">
+      <p class="whitespace-pre-line"><%= comment.content %></p>
+      <p class="mt-2 text-sm text-gray-500"><%= it.formatDate(comment.createdAt) %></p>
+    </li>
+    <% }) %>
+  </ul>
+  <% } %>
+
+  <form class="mt-6" action="<%= it.route('articleComments', { id: it.article.id }) %>" method="post">
+    <%~ include("../mixins/textarea", {
+      entity: it.comment,
+      propertyName: 'content',
+      labelKey: 'views.comments.form.content.label',
+      placeholder: it.t('views.comments.form.content.placeholder'),
+      errors: it.errors,
+      rows: 4,
+    }) %>
+    <%~ include("../mixins/submit", { value: it.t('views.comments.form.submit') }) %>
+  </form>
+</section>
